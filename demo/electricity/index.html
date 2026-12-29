@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electricity monitoring demo</title><meta name="description" content="Try an electricity monitoring app with sample data."><meta name="theme-color" content="#12303F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"><style>
+*{box-sizing:border-box;margin:0}body{background:#E9EDEF;color:#12303F;font:500 18px/1.45 "Barlow Semi Condensed",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:#12303F;color:#fff}.top div{max-width:620px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#fff;font-weight:700}.top span{color:#F2A93B;font-weight:700}
+main{max-width:620px;margin:auto;padding:22px 16px 60px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05}h1{font-size:42px;outline:none}h2{font-size:28px;margin:30px 0 10px}
+.sub{color:#465C67}.sum{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;border:2px solid #12303F;border-radius:12px;overflow:hidden;background:#fff}
+.sum button{border:0;background:none;padding:12px 16px;text-align:left}.sum button+button{border-left:2px solid #12303F}.sum b{display:block;font:700 44px/1 "Barlow Condensed",Arial}.sum button[aria-pressed=true]{background:#12303F;color:#fff}.sum .bd b{color:#A32A16}.sum .bd[aria-pressed=true] b{color:#FFB9A9}
+label{display:block;font-weight:700;margin:16px 0 5px}input,select,textarea{width:100%;min-height:52px;border:2px solid #6B818C;border-radius:10px;background:#fff;padding:10px 14px}textarea{min-height:88px}
+:focus-visible{outline:4px solid #F2A93B;outline-offset:2px}
+.list{list-style:none;padding:0;margin-top:14px;background:#fff;border:2px solid #12303F;border-radius:12px;overflow:hidden}.list li+li{border-top:1px solid #C5D0D5}
+.m{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;text-align:left}.m:hover{background:#F2F6F7}.m b{font-size:20px;display:block}
+.pill{border-radius:30px;padding:4px 14px;font-weight:700;white-space:nowrap;font-size:16px}.ok{background:#D4EFDE;color:#0F5732}.no{background:#FBD9D2;color:#8D1F0E}
+.btn{width:100%;min-height:58px;border-radius:12px;border:2px solid #12303F;background:#12303F;color:#fff;font-weight:700;font-size:20px;margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none}.btn.red{background:#A32A16;border-color:#A32A16}.btn.lite{background:none;color:#12303F}
+.back{border:0;background:none;font-weight:700;padding:8px 0;margin-bottom:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.d{background:#fff;border:2px solid #12303F;border-radius:12px;padding:4px 16px;margin-top:16px}.d div{display:flex;justify-content:space-between;gap:16px;padding:10px 0}.d div+div{border-top:1px solid #C5D0D5}.d dt{color:#465C67}.d dd{margin:0;font-weight:700;text-align:right}
+.alert{background:#FBD9D2;color:#6E1709;border-radius:12px;padding:14px 16px;margin-top:16px}.alert b{font-size:20px}
+.h{list-style:none;padding:0}.h li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-top:1px solid #B4C2C9}.h time{color:#465C67}.h b{display:block}
+.err{color:#A32A16;font-weight:700;min-height:26px}.qr{background:#fff;border:2px solid #12303F;border-radius:12px;padding:18px;text-align:center;margin-top:16px}.qr svg{width:210px;height:210px}
+.toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:588px;margin:auto;background:#12303F;color:#fff;border-radius:12px;padding:15px 18px;font-weight:700;border:2px solid #fff}.toast:empty{display:none}
+.talk{margin-top:40px;border-top:2px solid #12303F;padding-top:18px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.big{font:700 58px/1 "Barlow Condensed",Arial}.card{background:#fff;border:2px solid #12303F;border-radius:12px;padding:16px;margin-top:16px}
+.bar{height:22px;border-radius:6px;background:#D5DEE2;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:#24739C}.st{padding:9px 0}.st p{display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 4px;text-align:right;border-top:1px solid #C5D0D5}th:first-child,td:first-child{text-align:left}th:first-child,td:first-child{white-space:nowrap}thead th{border:0;color:#465C67}.wrap{overflow-x:auto}
+.ch{display:flex;align-items:flex-end;gap:5px;height:190px;border-bottom:3px solid #12303F;margin-top:10px}.ch i{flex:1;background:#24739C;border-radius:4px 4px 0 0;min-height:2px}.ch i:last-child{background:#D98A12}.ax{display:flex;justify-content:space-between;color:#465C67;font-size:16px}
+</style></head><body>
+<div class="top"><div><a href="../../">R. Nanthagopal</a><span>Demo, sample data</span></div></div><main id="app"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),DAY=864e5,num=(n,d=0)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}),dt=n=>new Date(Date.now()-n*DAY).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const talk=`<button class="btn lite" id="reset">Start the demo again</button><div class="talk"><p>This is a demo. Nothing you type is sent or saved.</p><a class="btn lite" href="https://wa.me/919500510995?text=Hello%20Nanthagopal%2C%20I%20tried%20your%20electricity%20monitoring%20demo.">Talk to me on WhatsApp</a></div>`;
+
+const U0=[410,432,398,120,445,420,388,402,415,376,118,368,372];let U,last,done;
+const reset=()=>{U=[...U0];last=48210;done=false};reset();const sum=a=>a.reduce((x,y)=>x+y,0);
+function draw(){const mx=Math.max(...U),n=U.length,tw=U.slice(-7),lw=U.slice(-14,-7),k=n<14?6:7,a=sum(U.slice(-k)),b=sum(U.slice(-k-7,-7)),df=a-b;
+app.innerHTML=`<h1 tabindex="-1">Electricity use</h1><p class="sub">Read the meter once a day. The app works out the units.</p>
+${done?`<div class="card"><p class="sub">Units used today</p><p class="big">${num(U[n-1])}</p><p class="sub">Meter reading ${num(last)}</p></div>`:`<form novalidate><p style="margin-top:16px">Yesterday’s reading <b>${num(last)}</b></p><label for="r">Today’s reading</label><input id="r" inputmode="numeric" autocomplete="off" placeholder="48560" aria-describedby="e"><p id="u" class="sub"></p><p class="err" id="e" aria-live="polite"></p><button class="btn">Save reading</button></form>`}
+<h2>Units per day</h2><div class="card"><div class="ch" role="img" aria-label="Units per day for the last ${n} days. Highest ${mx}, latest ${U[n-1]}.">${U.map(u=>`<i style="height:${u/mx*100}%"></i>`).join('')}</div><p class="ax"><span>${dt(done?n-1:n)}</span><span>${done?'Today':'Yesterday'}: ${num(U[n-1])}</span></p></div>
+<h2>This week and last week</h2><dl class="d"><div><dt>Last week, same ${k} days</dt><dd>${num(b)}</dd></div><div><dt>Last ${k} days</dt><dd>${num(a)}</dd></div><div><dt>Difference</dt><dd><span class="pill ${df>0?'no':'ok'}">${df==0?'Same':num(Math.abs(df))+(df>0?' more':' less')}</span></dd></div></dl>${talk}`;
+if(!done){const r=$('r'),val=()=>r.value.replace(/[,\s]/g,'');r.oninput=()=>{$('e').textContent='';const v=val();$('u').textContent=/^\d+$/.test(v)&&+v>=last?'That is '+num(v-last)+' units.':''};
+app.querySelector('form').onsubmit=e=>{e.preventDefault();const v=val();let m=!/^\d+$/.test(v)?'Enter the reading in numbers.':+v<last?`The reading cannot be below ${num(last)}.`:v-last>2000?'That is over 2,000 units in a day. Check the reading.':'';if(m){$('e').textContent=m;r.focus();return}
+U.push(v-last);last=+v;done=true;draw();scrollTo(0,0);app.querySelector('h1').focus();toast('Reading saved')}}
+$('reset').onclick=()=>{reset();draw();scrollTo(0,0);toast('Demo started again')}}
+draw();
+</script></body></html>

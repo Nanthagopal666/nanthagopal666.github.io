@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Production tracking demo</title><meta name="description" content="Try a daily production tracking app with sample data."><meta name="theme-color" content="#12303F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"><style>
+*{box-sizing:border-box;margin:0}body{background:#E9EDEF;color:#12303F;font:500 18px/1.45 "Barlow Semi Condensed",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:#12303F;color:#fff}.top div{max-width:620px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#fff;font-weight:700}.top span{color:#F2A93B;font-weight:700}
+main{max-width:620px;margin:auto;padding:22px 16px 60px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05}h1{font-size:42px;outline:none}h2{font-size:28px;margin:30px 0 10px}
+.sub{color:#465C67}.sum{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;border:2px solid #12303F;border-radius:12px;overflow:hidden;background:#fff}
+.sum button{border:0;background:none;padding:12px 16px;text-align:left}.sum button+button{border-left:2px solid #12303F}.sum b{display:block;font:700 44px/1 "Barlow Condensed",Arial}.sum button[aria-pressed=true]{background:#12303F;color:#fff}.sum .bd b{color:#A32A16}.sum .bd[aria-pressed=true] b{color:#FFB9A9}
+label{display:block;font-weight:700;margin:16px 0 5px}input,select,textarea{width:100%;min-height:52px;border:2px solid #6B818C;border-radius:10px;background:#fff;padding:10px 14px}textarea{min-height:88px}
+:focus-visible{outline:4px solid #F2A93B;outline-offset:2px}
+.list{list-style:none;padding:0;margin-top:14px;background:#fff;border:2px solid #12303F;border-radius:12px;overflow:hidden}.list li+li{border-top:1px solid #C5D0D5}
+.m{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;text-align:left}.m:hover{background:#F2F6F7}.m b{font-size:20px;display:block}
+.pill{border-radius:30px;padding:4px 14px;font-weight:700;white-space:nowrap;font-size:16px}.ok{background:#D4EFDE;color:#0F5732}.no{background:#FBD9D2;color:#8D1F0E}
+.btn{width:100%;min-height:58px;border-radius:12px;border:2px solid #12303F;background:#12303F;color:#fff;font-weight:700;font-size:20px;margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none}.btn.red{background:#A32A16;border-color:#A32A16}.btn.lite{background:none;color:#12303F}
+.back{border:0;background:none;font-weight:700;padding:8px 0;margin-bottom:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.d{background:#fff;border:2px solid #12303F;border-radius:12px;padding:4px 16px;margin-top:16px}.d div{display:flex;justify-content:space-between;gap:16px;padding:10px 0}.d div+div{border-top:1px solid #C5D0D5}.d dt{color:#465C67}.d dd{margin:0;font-weight:700;text-align:right}
+.alert{background:#FBD9D2;color:#6E1709;border-radius:12px;padding:14px 16px;margin-top:16px}.alert b{font-size:20px}
+.h{list-style:none;padding:0}.h li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-top:1px solid #B4C2C9}.h time{color:#465C67}.h b{display:block}
+.err{color:#A32A16;font-weight:700;min-height:26px}.qr{background:#fff;border:2px solid #12303F;border-radius:12px;padding:18px;text-align:center;margin-top:16px}.qr svg{width:210px;height:210px}
+.toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:588px;margin:auto;background:#12303F;color:#fff;border-radius:12px;padding:15px 18px;font-weight:700;border:2px solid #fff}.toast:empty{display:none}
+.talk{margin-top:40px;border-top:2px solid #12303F;padding-top:18px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.big{font:700 58px/1 "Barlow Condensed",Arial}.card{background:#fff;border:2px solid #12303F;border-radius:12px;padding:16px;margin-top:16px}
+.bar{height:22px;border-radius:6px;background:#D5DEE2;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:#24739C}.st{padding:9px 0}.st p{display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 4px;text-align:right;border-top:1px solid #C5D0D5}th:first-child,td:first-child{text-align:left}th:first-child,td:first-child{white-space:nowrap}thead th{border:0;color:#465C67}.wrap{overflow-x:auto}
+.ch{display:flex;align-items:flex-end;gap:5px;height:190px;border-bottom:3px solid #12303F;margin-top:10px}.ch i{flex:1;background:#24739C;border-radius:4px 4px 0 0;min-height:2px}.ch i:last-child{background:#D98A12}.ax{display:flex;justify-content:space-between;color:#465C67;font-size:16px}
+</style></head><body>
+<div class="top"><div><a href="../../">R. Nanthagopal</a><span>Demo, sample data</span></div></div><main id="app"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),DAY=864e5,num=(n,d=0)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}),dt=n=>new Date(Date.now()-n*DAY).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const talk=`<button class="btn lite" id="reset">Start the demo again</button><div class="talk"><p>This is a demo. Nothing you type is sent or saved.</p><a class="btn lite" href="https://wa.me/919500510995?text=Hello%20Nanthagopal%2C%20I%20tried%20your%20production%20tracking%20demo.">Talk to me on WhatsApp</a></div>`;
+
+const ST=['Cutting','Stitching','Lining','Finishing','Quality check','Packing'],SZ=['S','M','L','XL'];
+const seed=()=>({'DEMO-01':{t:[75,105,80,40],d:[[60,84,64,32],[52,72,54,27],[45,63,48,24],[38,52,40,20],[35,48,37,18],[30,42,32,16]],log:[]},'DEMO-02':{t:[40,60,60,40],d:[[40,60,60,40],[30,45,40,25],[18,30,22,10],[10,16,12,4],[8,12,10,2],[0,0,0,0]],log:[]}});
+let O=seed(),cur='DEMO-01',stage=0;const sum=a=>a.reduce((x,y)=>x+y,0);
+function draw(){const o=O[cur],T=sum(o.t),tot=o.d.map(sum);
+app.innerHTML=`<h1 tabindex="-1">Daily production</h1><label for="o">Order</label><select id="o">${Object.keys(O).map(k=>`<option ${k==cur?'selected':''}>${k}</option>`).join('')}</select>
+<div class="card"><p class="sub">Packed so far</p><p><span class="big">${tot[5]}</span> of ${T}. ${T-tot[5]} left.</p></div>
+<h2>Stage by stage</h2>${ST.map((s,i)=>{const w=i?tot[i-1]-tot[i]:0;return`<div class="st"><p><b>${s}</b><span>${tot[i]} of ${T}</span></p><div class="bar"><i style="width:${tot[i]/T*100}%"></i></div>${w?`<p class="sub">${w} waiting here</p>`:''}</div>`}).join('')}
+<h2>Add today’s count</h2><form novalidate><label for="s">Stage</label><select id="s">${ST.map((s,i)=>`<option value="${i}" ${i==stage?'selected':''}>${s}</option>`).join('')}</select>
+<div class="g2">${SZ.map((z,i)=>`<div><label for="z${i}">Size ${z}</label><input id="z${i}" inputmode="numeric" autocomplete="off" aria-describedby="l${i} e"><span class="sub" id="l${i}"></span></div>`).join('')}</div><p class="err" id="e" aria-live="polite"></p><button class="btn">Save count</button></form>
+<h2>Today’s report</h2>${o.log.length?`<div class="card wrap"><table><thead><tr><th scope="col">Stage</th>${SZ.map(z=>`<th scope="col">${z}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${o.log.map(l=>`<tr><td>${ST[l.s]}</td>${l.q.map(x=>`<td>${x}</td>`).join('')}<td><b>${sum(l.q)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">Nothing entered yet today. Save a count to see it here.</p>'}${talk}`;
+const lim=()=>o.t.map((t,i)=>(stage?o.d[stage-1][i]:t)-o.d[stage][i]),hint=()=>lim().forEach((x,i)=>$('l'+i).textContent='Up to '+x);hint();
+$('o').onchange=e=>{cur=e.target.value;draw();$('o').focus()};$('s').onchange=e=>{stage=+e.target.value;$('e').textContent='';hint()};
+app.querySelector('form').onsubmit=e=>{e.preventDefault();const v=SZ.map((_,i)=>$('z'+i).value.trim()),L=lim(),bad=(i,m)=>{$('e').textContent=m;$('z'+i).focus()};
+for(let i=0;i<4;i++){if(v[i]&&!/^\d+$/.test(v[i]))return bad(i,'Use whole numbers only.');if(+v[i]>L[i])return bad(i,`Size ${SZ[i]}: only ${L[i]} ${stage?'came from '+ST[stage-1]:'left in this order'}.`)}
+const q=v.map(Number);if(!sum(q))return bad(0,'Enter a count for at least one size.');q.forEach((x,i)=>o.d[stage][i]+=x);const l=o.log.find(l=>l.s==stage);l?l.q=l.q.map((x,i)=>x+q[i]):o.log.push({s:stage,q});o.log.sort((a,b)=>a.s-b.s);const y=scrollY;draw();scrollTo(0,y);toast(sum(q)+' pieces saved for '+ST[stage])};
+$('reset').onclick=()=>{O=seed();stage=0;cur='DEMO-01';draw();scrollTo(0,0);toast('Demo started again')}}
+draw();
+</script></body></html>
