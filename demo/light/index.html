@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breakdown light demo</title><meta name="description" content="Try a wireless breakdown light system for a factory."><meta name="theme-color" content="#12303F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"><style>
+*{box-sizing:border-box;margin:0}body{background:#E9EDEF;color:#12303F;font:500 18px/1.45 "Barlow Semi Condensed",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:#12303F;color:#fff}.top div{max-width:620px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#fff;font-weight:700}.top span{color:#F2A93B;font-weight:700}
+main{max-width:620px;margin:auto;padding:22px 16px 60px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05}h1{font-size:42px;outline:none}h2{font-size:28px;margin:30px 0 10px}
+.sub{color:#465C67}.sum{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;border:2px solid #12303F;border-radius:12px;overflow:hidden;background:#fff}
+.sum button{border:0;background:none;padding:12px 16px;text-align:left}.sum button+button{border-left:2px solid #12303F}.sum b{display:block;font:700 44px/1 "Barlow Condensed",Arial}.sum button[aria-pressed=true]{background:#12303F;color:#fff}.sum .bd b{color:#A32A16}.sum .bd[aria-pressed=true] b{color:#FFB9A9}
+label{display:block;font-weight:700;margin:16px 0 5px}input,select,textarea{width:100%;min-height:52px;border:2px solid #6B818C;border-radius:10px;background:#fff;padding:10px 14px}textarea{min-height:88px}
+:focus-visible{outline:4px solid #F2A93B;outline-offset:2px}
+.list{list-style:none;padding:0;margin-top:14px;background:#fff;border:2px solid #12303F;border-radius:12px;overflow:hidden}.list li+li{border-top:1px solid #C5D0D5}
+.m{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;text-align:left}.m:hover{background:#F2F6F7}.m b{font-size:20px;display:block}
+.pill{border-radius:30px;padding:4px 14px;font-weight:700;white-space:nowrap;font-size:16px}.ok{background:#D4EFDE;color:#0F5732}.no{background:#FBD9D2;color:#8D1F0E}
+.btn{width:100%;min-height:58px;border-radius:12px;border:2px solid #12303F;background:#12303F;color:#fff;font-weight:700;font-size:20px;margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none}.btn.red{background:#A32A16;border-color:#A32A16}.btn.lite{background:none;color:#12303F}
+.back{border:0;background:none;font-weight:700;padding:8px 0;margin-bottom:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.d{background:#fff;border:2px solid #12303F;border-radius:12px;padding:4px 16px;margin-top:16px}.d div{display:flex;justify-content:space-between;gap:16px;padding:10px 0}.d div+div{border-top:1px solid #C5D0D5}.d dt{color:#465C67}.d dd{margin:0;font-weight:700;text-align:right}
+.alert{background:#FBD9D2;color:#6E1709;border-radius:12px;padding:14px 16px;margin-top:16px}.alert b{font-size:20px}
+.h{list-style:none;padding:0}.h li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-top:1px solid #B4C2C9}.h time{color:#465C67}.h b{display:block}
+.err{color:#A32A16;font-weight:700;min-height:26px}.qr{background:#fff;border:2px solid #12303F;border-radius:12px;padding:18px;text-align:center;margin-top:16px}.qr svg{width:210px;height:210px}
+.toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:588px;margin:auto;background:#12303F;color:#fff;border-radius:12px;padding:15px 18px;font-weight:700;border:2px solid #fff}.toast:empty{display:none}
+.talk{margin-top:40px;border-top:2px solid #12303F;padding-top:18px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.big{font:700 58px/1 "Barlow Condensed",Arial}.card{background:#fff;border:2px solid #12303F;border-radius:12px;padding:16px;margin-top:16px}
+.bar{height:22px;border-radius:6px;background:#D5DEE2;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:#24739C}.st{padding:9px 0}.st p{display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 4px;text-align:right;border-top:1px solid #C5D0D5}th:first-child,td:first-child{text-align:left}th:first-child,td:first-child{white-space:nowrap}thead th{border:0;color:#465C67}.wrap{overflow-x:auto}
+.ch{display:flex;align-items:flex-end;gap:5px;height:190px;border-bottom:3px solid #12303F;margin-top:10px}.ch i{flex:1;background:#24739C;border-radius:4px 4px 0 0;min-height:2px}.ch i:last-child{background:#D98A12}.ax{display:flex;justify-content:space-between;color:#465C67;font-size:16px}
+.floor{background:#12303F;border-radius:12px;margin-top:16px;padding:12px 6px 0}.floor svg{width:100%;display:block}.msg{background:#fff;border:2px solid #12303F;border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:700}.msg.on{background:#FBD9D2;color:#6E1709;border-color:#A32A16}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.rm{background:#fff;border:2px solid #12303F;border-radius:12px;padding:10px 8px;text-align:center}.rm b,.rm span{display:block;line-height:1.25}.rm span{min-height:24px;font-size:16px}.rm .btn{margin-top:8px;min-height:66px;font-size:17px;line-height:1.15;padding:4px}
+h1:focus-visible{outline:none}
+</style></head><body>
+<div class="top"><div><a href="../../">R. Nanthagopal</a><span>Demo, sample data</span></div></div><main id="app"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),DAY=864e5,num=(n,d=0)=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d}),dt=n=>new Date(Date.now()-n*DAY).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const talk=`<button class="btn lite" id="reset">Start the demo again</button><div class="talk"><p>This is a demo. Nothing you type is sent or saved.</p><a class="btn lite" href="https://wa.me/919500510995?text=Hello%20Nanthagopal%2C%20I%20tried%20your%20breakdown%20light%20demo.">Talk to me on WhatsApp</a></div>`;
+
+const W=['Machine 1','Machine 2','Machine 3'];let on=[0,0,0],bl=false;
+const mc=i=>`<g transform="translate(${20+i*130},0)"><circle id="gl${i}" cx="75" cy="34" r="33" fill="#FF4B36" opacity="0"/><rect x="72" y="50" width="6" height="52" fill="#7E97A3"/><path id="lp${i}" d="M61 50V34A14 14 0 0 1 89 34V50Z" fill="#35566A"/><path d="M22 176V162H100V122H44V146H28V112Q28 102 38 102H102Q112 102 112 112V176Z" fill="#E6EEF1"/><circle cx="112" cy="126" r="11" fill="#9DB3BE"/><rect id="nd${i}" x="34" y="144" width="4" height="20" fill="#9DB3BE"/><rect x="4" y="176" width="116" height="11" rx="3" fill="#C9A26B"/><rect x="14" y="187" width="8" height="42" fill="#7E97A3"/><rect x="102" y="187" width="8" height="42" fill="#7E97A3"/><text x="62" y="252" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">${W[i]}</text></g>`;
+app.innerHTML=`<h1 tabindex="-1">Breakdown light</h1><p class="sub">Press a remote and look at the lights.</p><div class="floor"><svg viewBox="0 0 410 266" role="img" aria-label="Three machines, each with a light on top">${[0,1,2].map(mc).join('')}</svg></div><p class="msg" id="msg" role="status"></p>
+<div class="rs">${W.map((w,i)=>`<div class="rm"><b>${w}</b> <span class="sub" id="s${i}"></span><button class="btn" id="b${i}"></button></div>`).join('')}</div>${talk}`;
+const ago=t=>{const s=Math.floor((Date.now()-t)/1000);return s<60?s+' sec':Math.floor(s/60)+' min '+s%60+' sec'};
+function lights(){W.forEach((w,i)=>{const l=on[i]&&bl;$('lp'+i).setAttribute('fill',on[i]?(l?'#FF5A44':'#A32A16'):'#35566A');$('gl'+i).setAttribute('opacity',l?.35:on[i]?.08:0);if(on[i])$('s'+i).textContent='On for '+ago(on[i])})}
+function draw(){W.forEach((w,i)=>{const b=$('b'+i);b.textContent=on[i]?'Fixed, light off':'Stopped, press';b.className='btn'+(on[i]?'':' red');b.setAttribute('aria-label',w+': '+b.textContent);if(!on[i])$('s'+i).textContent='Running'});
+const d=W.filter((w,i)=>on[i]);$('msg').className='msg'+(d.length?' on':'');$('msg').textContent=d.length?'Maintenance: go to '+'Machine '+W.map((w,i)=>on[i]&&i+1).filter(Boolean).join(', ').replace(/, (\d)$/,' and $1')+'.':'All three machines are running.';lights()}
+W.forEach((w,i)=>$('b'+i).onclick=()=>{on[i]=on[i]?0:Date.now();bl=true;draw()});
+let k=0;setInterval(()=>{k++;if(k%5==0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)bl=!bl;lights();W.forEach((w,i)=>$('nd'+i).setAttribute('y',on[i]||matchMedia('(prefers-reduced-motion:reduce)').matches?144:k%2?140:150))},120);
+$('reset').onclick=()=>{on=[0,0,0];draw();scrollTo(0,0)};draw();
+</script></body></html>
