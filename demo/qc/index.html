@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QC report demo</title><meta name="description" content="Try a QC report app with sample data: employee quality, supervisor lines and defect photos."><meta name="theme-color" content="#12303F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap"><style>
+*{box-sizing:border-box;margin:0}body{background:#E9EDEF;color:#12303F;font:500 18px/1.45 "Barlow Semi Condensed",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{background:#12303F;color:#fff}.top div{max-width:620px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#fff;font-weight:700}.top span{color:#F2A93B;font-weight:700}
+main{max-width:620px;margin:auto;padding:22px 16px 60px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05}h1{font-size:40px;outline:none}h2{font-size:28px;margin:28px 0 10px}
+.sub{color:#465C67}
+label{display:block;font-weight:700;margin:16px 0 5px}input{width:100%;min-height:52px;border:2px solid #6B818C;border-radius:10px;background:#fff;padding:10px 14px}
+:focus-visible{outline:4px solid #F2A93B;outline-offset:2px}h1:focus-visible{outline:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;border:2px solid #12303F;border-radius:12px;overflow:hidden;background:#fff}
+.tabs button{border:0;background:none;min-height:50px;font-weight:700;font-size:20px}.tabs button+button{border-left:2px solid #12303F}.tabs button[aria-pressed=true]{background:#12303F;color:#fff}
+.sum{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;border:2px solid #12303F;border-radius:12px;overflow:hidden;background:#fff}
+.sum div{padding:12px 16px}.sum div+div{border-left:2px solid #12303F}.sum b{display:block;font:700 44px/1 "Barlow Condensed",Arial}.sum span{color:#465C67}
+.list{list-style:none;padding:0;margin-top:14px;background:#fff;border:2px solid #12303F;border-radius:12px;overflow:hidden}.list li+li{border-top:1px solid #C5D0D5}
+.m{width:100%;border:0;background:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;text-align:left}.m:hover{background:#F2F6F7}.m b{font-size:20px;display:block}.m small{color:#465C67;font-size:16px}
+.pct{font:700 26px "Barlow Condensed",Arial;white-space:nowrap}.good{color:#0F5732}.low{color:#A32A16}
+.btn{width:100%;min-height:56px;border-radius:12px;border:2px solid #12303F;background:#12303F;color:#fff;font-weight:700;font-size:19px;margin-top:12px;display:flex;align-items:center;justify-content:center;text-decoration:none}.btn.lite{background:none;color:#12303F}
+.back{border:0;background:none;font-weight:700;padding:8px 0;margin-bottom:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.card{background:#fff;border:2px solid #12303F;border-radius:12px;padding:4px 16px;margin-top:14px}
+.card div{display:flex;justify-content:space-between;gap:16px;padding:10px 0}.card div+div{border-top:1px solid #C5D0D5}.card dt{color:#465C67}.card dd{margin:0;font-weight:700;text-align:right}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #12303F;border-radius:12px;overflow:hidden}th,td{padding:10px 8px;text-align:right;border-top:1px solid #C5D0D5;font-size:17px}th{font-size:15px;color:#465C67;border-top:0}th:first-child,td:first-child{text-align:left}
+.defect{display:grid;grid-template-columns:96px 1fr;gap:12px;background:#fff;border:2px solid #12303F;border-radius:12px;padding:12px;margin-top:12px}
+.defect svg{width:96px;height:96px;border-radius:8px}.defect b{font-size:20px;display:block}.defect span{color:#465C67}
+.tag{display:inline-block;background:#FBD9D2;color:#8D1F0E;border-radius:30px;padding:2px 12px;font-weight:700;font-size:15px;margin-top:4px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.talk{margin-top:36px;border-top:2px solid #12303F;padding-top:18px}
+.toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:588px;margin:auto;background:#12303F;color:#fff;border-radius:12px;padding:15px 18px;font-weight:700;border:2px solid #fff}.toast:empty{display:none}
+</style></head><body>
+<div class="top"><div><a href="../../">R. Nanthagopal</a><span>Demo, sample data</span></div></div><main id="app"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=i=>document.getElementById(i),app=$('app'),MONTHS=['Oct','Nov','Dec'];
+const LINES={'SUP-01':{name:'Supervisor Selvam',line:'Line A'},'SUP-02':{name:'Supervisor Kavitha',line:'Line B'},'SUP-03':{name:'Supervisor Murugan',line:'Line C'}};
+// [checked, mistakes] per month. Sample data only.
+const EMP=[
+{id:'EMP-101',name:'Anita Devi',sup:'SUP-01',joined:'12 Jun 2019',m:{Oct:[1240,18],Nov:[1310,12],Dec:[1195,9]},defects:[['12 Dec','ORD-7781','Uneven stitch'],['03 Dec','ORD-7702','Thread left']]},
+{id:'EMP-102',name:'Kavitha Raj',sup:'SUP-01',joined:'04 Jan 2021',m:{Oct:[1105,14],Nov:[1180,21],Dec:[1202,11]},defects:[['18 Nov','ORD-7650','Wrong size']]},
+{id:'EMP-103',name:'Lakshmi Priya',sup:'SUP-01',joined:'20 Aug 2022',m:{Oct:[980,7],Nov:[1015,9],Dec:[1040,6]},defects:[]},
+{id:'EMP-104',name:'Meena Kumari',sup:'SUP-01',joined:'02 Feb 2023',m:{Oct:[860,16],Nov:[901,13],Dec:[930,10]},defects:[['09 Dec','ORD-7758','Glue mark']]},
+{id:'EMP-201',name:'Sathya Narayanan',sup:'SUP-02',joined:'15 Mar 2018',m:{Oct:[1290,8],Nov:[1266,6],Dec:[1302,7]},defects:[]},
+{id:'EMP-202',name:'Divya Lakshmi',sup:'SUP-02',joined:'30 Sep 2020',m:{Oct:[1151,19],Nov:[1198,15],Dec:[1225,12]},defects:[['22 Dec','ORD-7810','Uneven stitch']]},
+{id:'EMP-203',name:'Karthik Mohan',sup:'SUP-02',joined:'11 Jul 2021',m:{Oct:[1022,11],Nov:[1054,10],Dec:[1071,8]},defects:[['05 Nov','ORD-7611','Thread left']]},
+{id:'EMP-301',name:'Ramesh Babu',sup:'SUP-03',joined:'05 May 2017',m:{Oct:[1180,9],Nov:[1205,7],Dec:[1231,5]},defects:[]},
+{id:'EMP-302',name:'Sangeetha Devi',sup:'SUP-03',joined:'18 Oct 2022',m:{Oct:[940,12],Nov:[972,17],Dec:[990,13]},defects:[['14 Dec','ORD-7790','Wrong size']]}
+];
+let month='Dec',q='',tt;
+const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',4000)};
+const rate=(c,m)=>c?(100-m/c*100):0,pct=v=>v.toFixed(1)+'%',cls=v=>v>=99?'good':v<98.5?'low':'';
+const sumOf=list=>list.reduce((a,e)=>[a[0]+e.m[month][0],a[1]+e.m[month][1]],[0,0]);
+const talk=`<div class="talk"><p>This is a demo. Nothing you type is sent or saved.</p><a class="btn lite" href="https://wa.me/919500510995?text=Hello%20Nanthagopal%2C%20I%20tried%20your%20QC%20report%20demo.">Talk to me on WhatsApp</a></div>`;
+const tabs=`<div class="tabs" role="group" aria-label="Month">${MONTHS.map(m=>`<button data-m="${m}" aria-pressed="${m==month}">${m}</button>`).join('')}</div>`;
+const photo=`<svg viewBox="0 0 96 96" role="img" aria-label="Defect photo (sample)"><rect width="96" height="96" fill="#D5DEE2"/><path d="M14 70 L38 44 L54 60 L66 48 L84 70 Z" fill="#8FA3AD"/><circle cx="34" cy="30" r="8" fill="#A9BAC2"/><rect x="8" y="8" width="80" height="80" fill="none" stroke="#12303F" stroke-width="2" stroke-dasharray="4 4"/></svg>`;
+function home(){const [c,m]=sumOf(EMP),list=EMP.filter(e=>(e.id+' '+e.name+' '+LINES[e.sup].line).toLowerCase().includes(q.trim().toLowerCase()));
+app.innerHTML=`<h1 tabindex="-1">QC report</h1><p class="sub">Sample unit: Unit 1. Find an employee, or open a supervisor's line.</p>
+${tabs}<div class="sum"><div><b>${c.toLocaleString('en-IN')}</b><span>Pieces checked</span></div><div><b>${m}</b><span>QC mistakes</span></div></div>
+<label for="q">Find an employee (name or ID)</label><input id="q" type="search" placeholder="Try: Anita or EMP-20" value="${q.replace(/"/g,'&quot;')}">
+<ul class="list" id="rows">${rows(list)}</ul>
+<button class="btn lite" data-go="#/lines">Supervisor lines</button>${talk}`;
+$('q').oninput=e=>{q=e.target.value;$('rows').innerHTML=rows(EMP.filter(x=>(x.id+' '+x.name+' '+LINES[x.sup].line).toLowerCase().includes(q.trim().toLowerCase())))}}
+function rows(list){return list.map(e=>`<li><button class="m" data-go="#/emp/${e.id}"><span><b>${e.name}</b><small>${e.id}, ${LINES[e.sup].line}</small></span><span class="pct ${cls(rate(...e.m[month]))}">${pct(rate(...e.m[month]))}</span></button></li>`).join('')||'<li style="padding:18px 16px">No employee matches. Try another word.</li>'}
+function emp(id){const e=EMP.find(x=>x.id==id);if(!e)return home();const s=LINES[e.sup];
+app.innerHTML=`<button class="back" data-go="#/">All employees</button><h1 tabindex="-1">${e.name}</h1><p class="sub">${e.id}</p>
+<dl class="card"><div><dt>Supervisor</dt><dd>${s.name}</dd></div><div><dt>Line</dt><dd>${s.line}</dd></div><div><dt>Joined</dt><dd>${e.joined}</dd></div></dl>
+<h2>Monthly quality</h2>${tabs}
+<div class="card"><div><dt>Pieces checked</dt><dd>${e.m[month][0].toLocaleString('en-IN')}</dd></div><div><dt>QC mistakes</dt><dd>${e.m[month][1]}</dd></div><div><dt>Quality</dt><dd class="${cls(rate(...e.m[month]))}">${pct(rate(...e.m[month]))}</dd></div></div>
+<h2>Defects this month</h2>${(()=>{const d=e.defects.filter(x=>x[0].split(' ')[1]==month);return d.length?d.map(x=>`<div class="defect">${photo}<div><b>${x[2]}</b><span>${x[0]}, order ${x[1]}</span><br><span class="tag">Mistake</span></div></div>`).join(''):'<p class="sub" style="margin-top:12px">No defects recorded for this month.</p>'})()}
+<h2>Download</h2><div class="dl"><button class="btn lite" data-dl="PDF">Download PDF</button><button class="btn lite" data-dl="Excel">Download Excel</button></div>${talk}`}
+function lines(){const rowsL=Object.keys(LINES).map(k=>{const l=EMP.filter(e=>e.sup==k),[c,m]=sumOf(l);return{k,c,m,r:rate(c,m)}}).sort((a,b)=>b.r-a.r);
+app.innerHTML=`<button class="back" data-go="#/">All employees</button><h1 tabindex="-1">Supervisor lines</h1><p class="sub">${month} results, best line first.</p>${tabs}
+<ul class="list">${rowsL.map(x=>`<li><button class="m" data-go="#/sup/${x.k}"><span><b>${LINES[x.k].line}, ${LINES[x.k].name}</b><small>${x.c.toLocaleString('en-IN')} checked, ${x.m} mistakes</small></span><span class="pct ${cls(x.r)}">${pct(x.r)}</span></button></li>`).join('')}</ul>${talk}`}
+function sup(k){app.innerHTML=`<button class="back" data-go="#/lines">Supervisor lines</button><h1 tabindex="-1">${LINES[k].line}</h1><p class="sub">${LINES[k].name}, ${month}</p>${tabs}
+<table><thead><tr><th>Employee</th><th>Checked</th><th>Quality</th></tr></thead><tbody>${EMP.filter(e=>e.sup==k).map(e=>`<tr><td><button class="back" style="margin:0;text-align:left" data-go="#/emp/${e.id}">${e.name}</button></td><td>${e.m[month][0].toLocaleString('en-IN')}</td><td class="${cls(rate(...e.m[month]))}">${pct(rate(...e.m[month]))}</td></tr>`).join('')}</tbody></table>${talk}`}
+function draw(){const h=location.hash.split('/');if(h[1]=='emp')emp(h[2]);else if(h[1]=='lines')lines();else if(h[1]=='sup')sup(h[2]);else home()}
+addEventListener('hashchange',()=>{draw();scrollTo(0,0);const t=app.querySelector('h1');if(t)t.focus({preventScroll:true})});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){month=b.dataset.m;draw();app.querySelector(`[data-m=${month}]`)?.focus();return}
+if(b.dataset.dl){toast('Demo: download is turned off. The real app gives '+b.dataset.dl+' reports.');return}
+if(b.dataset.go){location.hash=b.dataset.go;if(location.hash===b.dataset.go)draw()}});
+draw();
+</script></body></html>
