@@ -118,6 +118,7 @@ function rows(list){return list.map(e=>{const r=rate(...e.m[month]);return `<li>
 function home(){const[c,m]=sumOf(EMP);
 const mk=MONTHS.map(x=>{const[cc,mm]=EMP.reduce((a,e)=>[a[0]+e.m[x][0],a[1]+e.m[x][1]],[0,0]);return{m:x,k:mm/cc*1000}});
 app.innerHTML=`<div class="in"><div class="hero"><h1 tabindex="-1">QC report</h1><p>Sample unit · 9 employees · 3 lines</p>${seg()}</div>
+<a class="btn lite" style="margin-top:14px" href="../../7_QC_Report_Detailed.mp4?v=6">Watch the video</a>
 <div class="kpis"><div class="kpi"><div class="ico">${ICON.users}</div><b>${nf(c)}</b><span>Pieces checked</span></div><div class="kpi"><div class="ico">${ICON.alert}</div><b>${m}</b><span>QC mistakes</span></div></div>
 <div class="card"><b style="font-size:18px">Mistakes per 1,000 pieces</b>${bars(mk)}</div>
 <button class="btn amb" data-go="#/add">Add a QC mistake</button><div class="dl"><button class="btn lite" data-go="#/lines">Supervisor lines</button><button class="btn lite" data-go="#/report">Monthly report</button></div>
