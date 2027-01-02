@@ -4,7 +4,7 @@
 :root{--ink:#12303F;--acc:#F2A93B;--mut:#5B7580;--bg:#EEF2F4;--line:#D5DFE3;--ok:#1E8A52;--warn:#D98A12;--bad:#C2361B}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:500 18px/1.45 "Barlow Semi Condensed",Arial,sans-serif;min-height:100vh}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.02}
 .top{background:var(--ink);color:#fff;border-bottom:4px solid var(--acc)}
 .top div{max-width:640px;margin:auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -14,7 +14,7 @@ main{max-width:640px;margin:auto;padding:18px 16px 60px}
 @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.in{animation:none}}
 :focus-visible{outline:4px solid var(--acc);outline-offset:2px}
-h1{font-size:44px;outline:none}h2{font-size:26px;margin:26px 0 10px}
+h1{font-size:44px}h1:focus-visible{outline:none}h2{font-size:26px;margin:26px 0 10px}
 .sr{position:absolute;left:-9999px}
 .hero{background:linear-gradient(135deg,#12303F 0%,#1D4A5E 100%);color:#fff;border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(242,169,59,.18)}
@@ -32,7 +32,7 @@ h1{font-size:44px;outline:none}h2{font-size:26px;margin:26px 0 10px}
 .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(18,48,63,.07);margin-top:14px}
 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;height:160px;margin-top:8px}
 .bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
-.bars i{display:block;width:100%;max-width:64px;border-radius:10px 10px 4px 4px;background:linear-gradient(#24739C,#12303F);min-height:8px}
+.bars i{display:block;width:100%;max-width:64px;border-radius:10px 10px 4px 4px;background:linear-gradient(#24739C,#12303F);min-height:8px;flex:none}
 .bars div.on i{background:linear-gradient(#F2A93B,#D98A12)}
 .bars span{font-weight:700;color:var(--mut)}.bars em{font-style:normal;font-weight:700;font-size:15px}
 .search{position:relative;margin-top:14px}
@@ -68,6 +68,11 @@ h1{font-size:44px;outline:none}h2{font-size:26px;margin:26px 0 10px}
 .talk .btn+.btn{margin-top:10px}
 .toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:608px;margin:auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;border:2px solid var(--acc);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast:empty{display:none}
+.emps{grid-template-columns:minmax(0,1fr)}.dl>*,.kpis>*,.stats>*,.hd>div{min-width:0}.btn{padding:6px 10px;text-align:center}
+.btn.amb{background:var(--acc);color:var(--ink);border-color:var(--acc);margin-top:14px;font-size:20px}.seg button{transition:none}
+form label{display:block;font-weight:700;margin:14px 0 6px}form label:first-child{margin-top:0}form select,form input{width:100%;min-height:52px;border:2px solid #8FA3AD;border-radius:12px;background:#fff;padding:8px 14px}form .btn{margin-top:14px}.er{color:#A32A16;font-weight:700;margin-top:12px}.er:empty{display:none}
+table{width:100%;border-collapse:collapse;margin-top:14px}th{font-size:15px;color:var(--mut);text-align:right;padding:6px 4px;border-bottom:2px solid var(--ink)}td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line);line-height:1.2}th:first-child,td:first-child{text-align:left}td small{color:var(--mut);font-size:15px}td .pct{padding:2px 8px;font-size:19px}
+@media print{.top,.np,.toast{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style></head><body>
 <div class="top"><div><a href="../../">R. Nanthagopal</a><span>Demo · sample data</span></div></div>
 <main id="app"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -103,19 +108,21 @@ const ICON={
  down:'<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#12303F;fill:none;stroke-width:2"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>'
 };
 const talk=`<div class="talk"><p>This is a demo. Nothing you type is sent or saved.</p><a class="btn lite" href="https://wa.me/919500510995?text=Hello%20Nanthagopal%2C%20I%20tried%20your%20QC%20report%20demo.">Talk to me on WhatsApp</a><button class="btn lite" id="reset">Start the demo again</button></div>`;
-const seg=`<div class="seg" role="group" aria-label="Month">${MONTHS.map(m=>`<button data-m="${m}" aria-pressed="${m==month}">${m}</button>`).join('')}</div>`;
-const photo=`<svg viewBox="0 0 92 92" role="img" aria-label="Defect photo, sample"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDE7EC"/><stop offset="1" stop-color="#B9CAD2"/></linearGradient></defs><rect width="92" height="92" fill="url(#g)"/><path d="M12 68 L36 42 L52 58 L64 46 L82 68 Z" fill="#8FA3AD"/><circle cx="32" cy="28" r="8" fill="#A9BAC2"/><rect x="6" y="6" width="80" height="80" rx="6" fill="none" stroke="#12303F" stroke-width="1.5" stroke-dasharray="4 4"/></svg>`;
-function bars(vals){const mx=Math.max(...vals.map(v=>v.k));return `<div class="bars">${vals.map(v=>`<div class="${v.m==month?'on':''}"><em>${v.k.toFixed(1)}</em><i style="height:${Math.max(8,v.k/mx*100)}%"></i><span>${v.m}</span></div>`).join('')}</div>`}
+const seg=()=>`<div class="seg" role="group" aria-label="Month">${MONTHS.map(m=>`<button data-m="${m}" aria-pressed="${m==month}">${m}</button>`).join('')}</div>`;
+const MK=['Uneven stitch','Thread left','Wrong size','Glue mark'];
+const photo=k=>{const b='<rect width="92" height="92" fill="#DDE7EC"/><path d="M10 16Q46 8 82 16V78Q46 86 10 78Z" fill="#8A5A34"/><path d="M10 16Q46 8 82 16V26Q46 18 10 26Z" fill="#9C6A41"/>',s='<path d="M20 62H74" stroke="#F4E3C8" stroke-width="3" stroke-dasharray="6 4"/>',c=(x,y,z)=>`<circle cx="${x}" cy="${y}" r="${z}" fill="none" stroke="#FF4B36" stroke-width="3"/>`;
+return `<svg viewBox="0 0 92 92" role="img" aria-label="Sample photo: ${k}">${b}${{'Uneven stitch':'<path d="M18 48H34M38 43l6 9M47 54l7-12M58 45l5 6M67 48h8" stroke="#F4E3C8" stroke-width="3" stroke-linecap="round"/>'+c(49,48,18),'Thread left':s+'<path d="M50 62q-10-12 2-18t4-14q-8-4-10 4" fill="none" stroke="#F4E3C8" stroke-width="2.5" stroke-linecap="round"/>'+c(51,45,19),'Wrong size':'<rect x="22" y="32" width="48" height="38" fill="none" stroke="#F4E3C8" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="22" y="32" width="38" height="38" fill="#B98455"/><path d="M61 51h8" stroke="#FF4B36" stroke-width="4"/>'+c(65,51,13),'Glue mark':s+'<path d="M36 34q10-8 20 0t4 12q-10 8-20 2t-4-14z" fill="#E9DDBE" opacity=".85"/>'+c(48,41,18)}[k]}</svg>`};
+function bars(vals){const mx=Math.max(...vals.map(v=>v.k));return `<div class="bars">${vals.map(v=>`<div class="${v.m==month?'on':''}"><em>${v.k.toFixed(1)}</em><i style="height:${Math.round(v.k/mx*100)}px"></i><span>${v.m}</span></div>`).join('')}</div>`}
 function filt(){const s=q.trim().toLowerCase();return EMP.filter(e=>(e.id+' '+e.name+' '+LINES[e.sup].line).toLowerCase().includes(s))}
 function rows(list){return list.map(e=>{const r=rate(...e.m[month]);return `<li><button class="emp" data-go="#/emp/${e.id}"><span class="av" style="background:${col(e.id)}">${ini(e.name)}</span><span class="n"><b>${e.name}</b><small>${e.id} · ${LINES[e.sup].line}</small></span><span class="pct ${tone(r)}">${pct(r)}</span></button></li>`}).join('')||'<li class="card">No employee matches. Try another word.</li>'}
 function home(){const[c,m]=sumOf(EMP);
 const mk=MONTHS.map(x=>{const[cc,mm]=EMP.reduce((a,e)=>[a[0]+e.m[x][0],a[1]+e.m[x][1]],[0,0]);return{m:x,k:mm/cc*1000}});
-app.innerHTML=`<div class="in"><div class="hero"><h1 tabindex="-1">QC report</h1><p>Sample unit · 9 employees · 3 lines</p>${seg}</div>
+app.innerHTML=`<div class="in"><div class="hero"><h1 tabindex="-1">QC report</h1><p>Sample unit · 9 employees · 3 lines</p>${seg()}</div>
 <div class="kpis"><div class="kpi"><div class="ico">${ICON.users}</div><b>${nf(c)}</b><span>Pieces checked</span></div><div class="kpi"><div class="ico">${ICON.alert}</div><b>${m}</b><span>QC mistakes</span></div></div>
 <div class="card"><b style="font-size:18px">Mistakes per 1,000 pieces</b>${bars(mk)}</div>
+<button class="btn amb" data-go="#/add">Add a QC mistake</button><div class="dl"><button class="btn lite" data-go="#/lines">Supervisor lines</button><button class="btn lite" data-go="#/report">Monthly report</button></div>
 <div class="search">${ICON.search}<label for="q" class="sr">Find an employee</label><input id="q" type="search" placeholder="Find by name or ID, e.g. Anita or EMP-20" value="${q.replace(/"/g,'&quot;')}"></div>
-<ul class="emps" id="rows">${rows(filt())}</ul>
-<div class="dl"><button class="btn lite" data-go="#/lines">Supervisor lines</button><button class="btn lite" data-dl="PDF">${ICON.down} All employees PDF</button></div>${talk}</div>`;
+<ul class="emps" id="rows">${rows(filt())}</ul>${talk}</div>`;
 $('q').oninput=e=>{q=e.target.value;$('rows').innerHTML=rows(filt())}}
 function emp(id){const e=EMP.find(x=>x.id==id);if(!e)return home();const s=LINES[e.sup],[c,m]=e.m[month],r=rate(c,m),off=2*Math.PI*54;
 const trend=MONTHS.map(x=>({m:x,k:e.m[x][1]/e.m[x][0]*1000}));const d=e.defects.filter(x=>x[0].split(' ')[1]==month);
@@ -124,22 +131,25 @@ app.innerHTML=`<div class="in"><a class="back" href="#/">← All employees</a>
 <div class="card" style="display:flex;gap:16px;align-items:center">
 <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#E2E9EC" stroke-width="12"/><circle cx="60" cy="60" r="54" fill="none" stroke="${tone(r)=='g'?'#1E8A52':tone(r)=='a'?'#D98A12':'#C2361B'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${off*r/100} ${off}"/></svg><b>${r.toFixed(1)}%</b></div>
 <div style="flex:1"><p class="sub">Quality in ${month}</p><div class="stats"><div><span>Checked</span><b>${nf(c)}</b></div><div><span>Mistakes</span><b>${m}</b></div></div></div></div>
-${seg}
+${seg()}
 <div class="card"><b style="font-size:18px">Mistakes per 1,000 pieces</b>${bars(trend)}</div>
-<h2>Defects in ${month}</h2>${d.length?d.map(x=>`<div class="defect">${photo}<div><b>${x[2]}</b><span>${x[0]} · order ${x[1]}</span><br><span class="tag">Mistake</span></div></div>`).join(''):'<div class="card sub">No defects recorded for this month.</div>'}
-<div class="dl" style="margin-top:18px"><button class="btn lite" data-dl="PDF">Download PDF</button><button class="btn lite" data-dl="Excel">Download Excel</button></div>${talk}</div>`}
+<h2>Defects in ${month}</h2>${d.length?d.map(x=>`<div class="defect">${photo(x[2])}<div><b>${x[2]}</b><span>${x[0]} · order ${x[1]}</span><br><span class="tag">Mistake</span></div></div>`).join(''):'<div class="card sub">No defects recorded for this month.</div>'}
+${talk}</div>`}
 function lines(){const L=Object.keys(LINES).map(k=>{const[c,m]=sumOf(EMP.filter(e=>e.sup==k));return{k,c,m,r:rate(c,m)}}).sort((a,b)=>b.r-a.r);
-app.innerHTML=`<div class="in"><a class="back" href="#/">← All employees</a><h1 tabindex="-1" style="margin-top:6px">Supervisor lines</h1><p class="sub">${month} results, best line first</p>${seg}
+app.innerHTML=`<div class="in"><a class="back" href="#/">← All employees</a><h1 tabindex="-1" style="margin-top:6px">Supervisor lines</h1><p class="sub">${month} results, best line first</p>${seg()}
 <div class="lines">${L.map((x,i)=>`<button class="ln ${i==0?'top1':''}" data-go="#/sup/${x.k}"><div class="row"><span class="rank">${i+1}</span><span style="flex:1"><b>${LINES[x.k].line}</b><small>${LINES[x.k].name} · ${nf(x.c)} checked · ${x.m} mistakes</small></span><span class="pct ${tone(x.r)}">${pct(x.r)}</span></div><div class="meter"><i style="width:${Math.max(4,(x.r-95)/5*100)}%"></i></div></button>`).join('')}</div>
 <p class="sub" style="margin-top:8px;font-size:15px">Bar scale: 95% to 100%.</p>${talk}</div>`}
-function sup(k){const l=EMP.filter(e=>e.sup==k);app.innerHTML=`<div class="in"><a class="back" href="#/lines">← Supervisor lines</a><h1 tabindex="-1" style="margin-top:6px">${LINES[k].line}</h1><p class="sub">${LINES[k].name} · ${month}</p>${seg}
+function sup(k){const l=EMP.filter(e=>e.sup==k);app.innerHTML=`<div class="in"><a class="back" href="#/lines">← Supervisor lines</a><h1 tabindex="-1" style="margin-top:6px">${LINES[k].line}</h1><p class="sub">${LINES[k].name} · ${month}</p>${seg()}
 <ul class="emps">${l.map(e=>{const r=rate(...e.m[month]);return `<li><button class="emp" data-go="#/emp/${e.id}"><span class="av" style="background:${col(e.id)}">${ini(e.name)}</span><span class="n"><b>${e.name}</b><small>${nf(e.m[month][0])} checked · ${e.m[month][1]} mistakes</small></span><span class="pct ${tone(r)}">${pct(r)}</span></button></li>`}).join('')}</ul>${talk}</div>`}
-function draw(){const h=location.hash.split('/');if(h[1]=='emp')emp(h[2]);else if(h[1]=='lines')lines();else if(h[1]=='sup')sup(h[2]);else home();scrollTo(0,0)}
+function add(){month='Dec';app.innerHTML=`<div class="in"><a class="back" href="#/">← All employees</a><h1 tabindex="-1" style="margin-top:6px">Add a QC mistake</h1><form class="card" id="af" novalidate><label for="e">Employee</label><select id="e"><option value="">Choose</option>${EMP.map(e=>`<option value="${e.id}">${e.name}, ${e.id}</option>`).join('')}</select><label for="o">Order number</label><input id="o" maxlength="12" placeholder="ORD-7822" autocomplete="off"><label for="k">Mistake</label><select id="k"><option value="">Choose</option>${MK.map(k=>`<option>${k}</option>`).join('')}</select><div id="pv"></div><p class="er" id="er" role="alert"></p><button class="btn">Save mistake</button></form>${talk}</div>`;
+$('k').onchange=()=>{const k=$('k').value;$('pv').innerHTML=k?`<div class="defect" style="box-shadow:none;padding:12px 0 0">${photo(k)}<div><b>Photo</b><span>The app keeps a photo with every mistake. This one is a sample.</span></div></div>`:''};
+$('af').onsubmit=v=>{v.preventDefault();const e=EMP.find(x=>x.id==$('e').value),o=$('o').value.trim(),k=$('k').value,er=!e?'Choose the employee.':!o?'Enter the order number.':!k?'Choose the mistake.':'';$('er').textContent=er;if(er)return;e.m.Dec[1]++;e.defects.unshift(['31 Dec',o.replace(/[<>&"]/g,''),k]);toast('Saved for '+e.name+'.');location.hash='#/emp/'+e.id}}
+function report(){const L=EMP.map(e=>({e,r:rate(...e.m[month])})).sort((a,b)=>b.r-a.r),[c,m]=sumOf(EMP);app.innerHTML=`<div class="in"><a class="back np" href="#/">← All employees</a><div class="np">${seg()}</div><div class="card" id="sheet"><h1 tabindex="-1" style="font-size:36px">Quality report, ${month}</h1><p class="sub">${nf(c)} checked, ${m} mistakes, ${pct(rate(c,m))} quality</p><table><thead><tr><th>Employee</th><th>Checked</th><th>Mistakes</th><th>Quality</th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${x.e.name}</b><br><small>${x.e.id}, ${LINES[x.e.sup].line}</small></td><td>${nf(x.e.m[month][0])}</td><td>${x.e.m[month][1]}</td><td><span class="pct ${tone(x.r)}">${pct(x.r)}</span></td></tr>`).join('')}</tbody></table></div><button class="btn np" id="pr" style="margin-top:14px">Print or save as PDF</button><div class="np">${talk}</div></div>`;$('pr').onclick=()=>print()}
+function draw(){const h=location.hash.split('/');if(h[1]=='emp')emp(h[2]);else if(h[1]=='lines')lines();else if(h[1]=='add')add();else if(h[1]=='report')report();else if(h[1]=='sup')sup(h[2]);else home();scrollTo(0,0)}
 addEventListener('hashchange',()=>{draw();const t=app.querySelector('h1');t&&t.focus({preventScroll:true})});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.m){month=b.dataset.m;const h=location.hash;draw();app.querySelector(`[data-m=${month}]`)?.focus();return}
-if(b.dataset.dl){toast('Demo: download is turned off. The real app gives '+b.dataset.dl+' reports.');return}
-if(b.id=='reset'){q='';month='Dec';location.hash='#/';draw();toast('Demo started again');return}
+if(b.id=='reset'){location.hash='#/';location.reload();return;q='';month='Dec';location.hash='#/';draw();toast('Demo started again');return}
 if(b.dataset.go){location.hash=b.dataset.go;if(location.hash===b.dataset.go)draw()}});
 draw();
 </script></body></html>
